@@ -2,93 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&display=swap');
 
 @layer base {
+  /*
+   * Mimik skin — two themes, both dark-on-loud:
+   *   :root  = "light"  → royal-blue canvas (#0A32DE), the prototype look
+   *   .dark  = "dark"   → near-black canvas (#020511)
+   * Neon #DDFF00 primary + gold #FDD51E spark are shared by both.
+   */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 230 100% 10%;
+    --background: 229 91% 45%;
+    --foreground: 0 0% 100%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 230 100% 10%;
+    --card: 229 85% 38%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 230 100% 10%;
+    --popover: 229 85% 38%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 220 99% 42%;
-    --primary-foreground: 0 0% 100%;
+    /* Neon #DDFF00 — the accent that carries the brand */
+    --primary: 68 100% 50%;
+    --primary-foreground: 228 79% 4%;
 
-    --secondary: #FDD51E;
-    --secondary-foreground: 12 100% 8%;
+    /* Gold #FDD51E — secondary spark, use sparingly */
+    --secondary: 49 98% 55%;
+    --secondary-foreground: 228 79% 4%;
 
-    --muted: 220 20% 96%;
-    --muted-foreground: 220 10% 40%;
+    --muted: 229 80% 38%;
+    --muted-foreground: 227 60% 88%;
 
     --accent: 68 100% 50%;
-    --accent-foreground: 230 100% 10%;
+    --accent-foreground: 228 79% 4%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 20% 90%;
-    --input: 220 20% 90%;
-    --ring: 220 100% 50%;
+    --border: 227 76% 62%;
+    --input: 227 76% 62%;
+    --ring: 68 100% 50%;
 
     --radius: 1rem;
 
+    /* Skin motif vars (theme-dependent) */
+    --glass-bg: hsl(0 0% 100% / 0.15);
+    --glass-border: hsl(0 0% 100% / 0.4);
+    --grid-line: hsl(0 0% 100% / 0.07);
+
     /* Custom Mimik colors */
-    --mimik-blue: 220 99% 42%;       /* #0147D3 primary brand blue */
-    --mimik-blue-dark: 228 74% 43%; /* #1D3FC1 deep blue accent */
-    --mimik-lime: 68 100% 50%;       /* #DDFF00 lime accent */
+    --mimik-blue: 220 99% 42%;       /* #0147D3 heritage brand blue */
+    --mimik-blue-dark: 228 74% 43%;  /* #1D3FC1 deep blue accent */
+    --mimik-lime: 68 100% 50%;       /* #DDFF00 neon accent */
     --mimik-lime-dark: 68 100% 45%;
     --mimik-navy: 221 43% 27%;       /* #273a62 slate navy */
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, #0147D3 0%, #1D3FC1 100%);
-    --gradient-accent: linear-gradient(135deg, #FDD51E 0%, #DDFF00 100%);
+    --gradient-hero: radial-gradient(ellipse 80% 60% at 50% -10%, hsl(229 91% 52%) 0%, hsl(var(--background)) 70%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--primary)) 100%);
 
     /* Shadows */
-    --shadow-card: 0 8px 32px -8px hsl(220 99% 42% / 0.15);
-    --shadow-elevated: 0 20px 60px -20px hsl(220 99% 42% / 0.25);
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 230 100% 8%;
-    --foreground: 0 0% 98%;
-
-    --card: 230 80% 12%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 230 80% 12%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 220 99% 42%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: #FDD51E;
-    --secondary-foreground: 12 100% 8%;
-
-    --muted: 230 40% 20%;
-    --muted-foreground: 220 20% 70%;
-
-    --accent: 68 100% 50%;
-    --accent-foreground: 230 100% 10%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 230 40% 20%;
-    --input: 230 40% 20%;
-    --ring: 220 100% 55%;
+    --shadow-card: 0 8px 32px -8px hsl(229 91% 15% / 0.5);
+    --shadow-elevated: 0 20px 60px -20px hsl(229 91% 12% / 0.6);
+    --shadow-neon: 0 0 40px -8px hsl(68 100% 50% / 0.35);
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -98,6 +73,32 @@
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 228 79% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 228 40% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 228 40% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --muted: 228 30% 12%;
+    --muted-foreground: 228 12% 64%;
+
+    --border: 228 25% 16%;
+    --input: 228 25% 16%;
+
+    --gradient-hero: radial-gradient(ellipse 80% 60% at 50% -10%, hsl(228 60% 12%) 0%, hsl(var(--background)) 70%);
+
+    --shadow-card: 0 8px 32px -8px hsl(228 79% 2% / 0.6);
+    --shadow-elevated: 0 20px 60px -20px hsl(228 79% 2% / 0.8);
+
+    --glass-bg: hsl(0 0% 100% / 0.08);
+    --glass-border: hsl(0 0% 100% / 0.15);
+    --grid-line: hsl(0 0% 100% / 0.05);
   }
 }
 
@@ -121,7 +122,7 @@
 
 @layer components {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary;
   }
 
   .bg-mimik-blue {
@@ -158,6 +159,33 @@
 
   .elevated-shadow {
     box-shadow: var(--shadow-elevated);
+  }
+
+  .glow-neon {
+    box-shadow: var(--shadow-neon);
+  }
+
+  /* Fixed full-viewport grid overlay (ported from the prototype).
+     Sits at z:-1 so opaque sections simply cover it. */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Glass panel (prototype-exact values, theme-aware via vars). */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
   }
 
   .marquee {
@@ -217,7 +245,7 @@
     -webkit-backdrop-filter: none !important;
   }
   .glass, .glass-light, .glass-card {
-    background-color: rgba(255, 255, 255, 0.95) !important;
+    background-color: hsl(var(--card) / 0.97) !important;
   }
   .glass-dark {
     background-color: rgba(8, 17, 58, 0.95) !important;
@@ -227,6 +255,8 @@
 /* Respect reduced motion preference for glass animations */
 @media (prefers-reduced-motion: reduce) {
   .liquid-blob,
+  .marquee,
+  .marquee-reverse,
   .glass-badge-glow::before {
     animation: none !important;
   }

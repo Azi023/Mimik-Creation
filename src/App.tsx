@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import LoadingSpinner from "./components/LoadingSpinner";
 import BackToTop from "./components/BackToTop";
 import Preloader from "./components/Preloader";
+import GridBackground from "./components/GridBackground";
 
 // Lazy-load all non-home pages to reduce initial bundle
 const About = lazy(() => import("./pages/About"));
@@ -60,6 +61,7 @@ const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <GridBackground />
         <Preloader />
         <Toaster />
         <Sonner />

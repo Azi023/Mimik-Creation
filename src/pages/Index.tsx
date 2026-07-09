@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import NeonMarquee from "@/components/NeonMarquee";
 import ClientLogos from "@/components/ClientLogos";
 import AboutSection from "@/components/AboutSection";
 import BentoProjects from "@/components/BentoProjects";
@@ -29,6 +30,7 @@ const Index = () => {
       </Helmet>
       <Navbar />
       <HeroSection />
+      <NeonMarquee />
       <ClientLogos />
       <AboutSection />
       <WhyMimik />

@@ -1,144 +1,119 @@
-import { motion } from "framer-motion";
+import { useEffect } from "react";
+import { motion, useMotionValue, useTransform, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Sparkles } from "lucide-react";
+import { DoodleArrowUp, DoodleArrowDown, CircularBadge } from "@/components/doodles";
 
+/**
+ * Hero — 1:1 port of the static prototype (`../mimik_creations_website/`):
+ * huge-text clamp(4rem,12vw,11rem) @ 900/0.85/-3px, glass cards overlapping
+ * the headline, and the script.js cursor parallax (cards drift against the
+ * mouse at speeds 30/60, doodles with it at 60/90).
+ */
 const HeroSection = () => {
+  const reduceMotion = useReducedMotion();
+
+  // Cursor offset from viewport centre, in px (script.js parallax source)
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const onMove = (e: MouseEvent) => {
+      mx.set(e.clientX - window.innerWidth / 2);
+      my.set(e.clientY - window.innerHeight / 2);
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [reduceMotion, mx, my]);
+
+  const card1X = useTransform(mx, (v) => -v / 30);
+  const card1Y = useTransform(my, (v) => -v / 30);
+  const card2X = useTransform(mx, (v) => -v / 60);
+  const card2Y = useTransform(my, (v) => -v / 60);
+  const doodle1X = useTransform(mx, (v) => v / 60);
+  const doodle1Y = useTransform(my, (v) => v / 60);
+  const doodle2X = useTransform(mx, (v) => v / 90);
+  const doodle2Y = useTransform(my, (v) => v / 90);
+
   return (
     <section
       id="hero"
-      className="relative min-h-[auto] md:min-h-screen py-24 md:py-0 flex items-start md:items-center justify-center overflow-hidden bg-primary"
+      className="relative min-h-[60vh] md:min-h-[80vh] py-20 md:py-0 flex items-center justify-center overflow-hidden px-[5%] text-center"
     >
-      {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-mimik-blue-dark" />
-
-      {/* Liquid glass blobs: static blur, animated transform only */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Blob 1: Deep blue, top-left */}
-        <motion.div
-          className="liquid-blob absolute -top-[10%] -left-[5%] w-[500px] h-[500px] rounded-full opacity-40 blur-[80px]"
-          style={{
-            background: "radial-gradient(circle, #1D3FC1 0%, transparent 70%)",
-          }}
-          animate={{
-            x: [0, 50, -20, 30, 0],
-            y: [0, -30, 40, 20, 0],
-            scale: [1, 1.1, 0.95, 1.05, 1],
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        />
-        {/* Blob 2: Yellow glow, bottom-right */}
-        <motion.div
-          className="liquid-blob absolute -bottom-[15%] -right-[10%] w-[600px] h-[600px] rounded-full opacity-20 blur-[80px]"
-          style={{
-            background: "radial-gradient(circle, #FDD51E 0%, transparent 70%)",
-          }}
-          animate={{
-            x: [0, -30, 20, -10, 0],
-            y: [0, 40, -20, 30, 0],
-            scale: [1, 0.95, 1.1, 1.05, 1],
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 7 }}
-        />
-      </div>
-
-      {/* Floating Elements */}
-      <motion.div
-        className="absolute top-20 left-10 w-20 h-20 rounded-full bg-secondary/30 blur-xl"
-        animate={{ y: [0, 30, 0], x: [0, 20, 0] }}
-        transition={{ duration: 8, repeat: Infinity }}
-      />
-      <motion.div
-        className="absolute bottom-40 right-20 w-32 h-32 rounded-full bg-secondary/20 blur-2xl"
-        animate={{ y: [0, -40, 0], x: [0, -30, 0] }}
-        transition={{ duration: 10, repeat: Infinity }}
-      />
-
-      {/* Main Content */}
-      <div className="relative z-10 container mx-auto px-6 text-center">
-        <motion.div
+      <div className="relative flex w-full max-w-[1200px] items-center justify-center self-stretch">
+        {/* Headline */}
+        <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md backdrop-saturate-[1.8] border border-white/10 mb-3 md:mb-6 glass-badge-glow relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+          className="relative z-[2] font-display font-black uppercase text-foreground leading-[0.85] tracking-[-1px] md:tracking-[-3px] text-[clamp(2.75rem,12vw,11rem)]"
         >
-          {/* Animated conic gradient border */}
-          <span
-            className="absolute inset-[-1px] rounded-full -z-10"
-            style={{
-              background: "conic-gradient(from 0deg, transparent, rgba(253,213,30,0.3), transparent, rgba(29,63,193,0.3), transparent)",
-              animation: "badge-glow-spin 8s linear infinite",
-              willChange: "transform",
-            }}
-          />
-          <span className="absolute inset-[1px] rounded-full bg-white/10 backdrop-blur-md -z-10" />
-          <Sparkles className="w-4 h-4 text-secondary" />
-          <span className="text-white/90 text-sm font-medium">Design & Technology Studio</span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-extrabold text-white leading-tight mb-4 md:mb-6"
-        >
-          WE CREATE
+          <span className="text-primary">#</span>WE CREATE
           <br />
-          <span className="text-secondary drop-shadow-lg">BRANDS</span> THAT
+          BRANDS THAT
           <br />
-          <span className="relative inline-block">
-            STAND OUT
-            <motion.svg
-              className="absolute -bottom-2 left-0 w-full"
-              viewBox="0 0 300 12"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1, delay: 1 }}
-            >
-              <motion.path
-                d="M0 6 Q75 0 150 6 T300 6"
-                stroke="#DDFF00"
-                strokeWidth="4"
-                fill="none"
-                strokeLinecap="round"
-              />
-            </motion.svg>
-          </span>
+          STAND OUT
         </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-sm md:text-xl text-white/90 max-w-2xl mx-auto mb-6 md:mb-10"
-        >
-          A design & technology studio specializing in branding, web development, photography, and digital marketing that helps businesses stand out.
-        </motion.p>
-
+        {/* Floating glass cards — real services, real stats */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-row flex-wrap justify-center gap-3 md:gap-4"
+          style={{ x: card1X, y: card1Y }}
+          className="hidden lg:block absolute top-[20%] left-[15%] z-[3]"
         >
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link
-              to="/our-work"
-              className="inline-block px-5 py-3 md:px-8 md:py-4 rounded-full font-bold text-sm md:text-lg shadow-lg transition-colors bg-mimik-yellow text-mimik-darker"
-            >
-              View Our Work
-            </Link>
-          </motion.div>
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link
-              to="/contact"
-              className="inline-block px-5 py-3 md:px-8 md:py-4 rounded-full border-2 border-white/40 text-white font-bold text-sm md:text-lg hover:bg-white/10 transition-colors backdrop-blur-md backdrop-saturate-[1.8]"
-            >
-              Get in Touch
-            </Link>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.4 }}
+            className="glass-card w-[220px] p-5 text-center -rotate-[5deg] transition-transform duration-300 hover:rotate-0 hover:scale-105"
+          >
+            <div className="mx-auto mb-[15px] flex h-20 w-20 items-center justify-center rounded-[20px] bg-mimik-blue text-[2.5rem]">
+              <span role="img" aria-label="Brand identity">🚀</span>
+            </div>
+            <h3 className="font-display text-[1.1rem] font-bold mb-[5px] text-foreground">Brand Identity</h3>
+            <p className="text-[0.8rem] text-foreground/80">100+ Projects</p>
           </motion.div>
         </motion.div>
 
-        {/* Scroll Indicator: removed per Sprint 6 */}
+        <motion.div
+          style={{ x: card2X, y: card2Y }}
+          className="hidden lg:block absolute bottom-[15%] right-[20%] z-[3]"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.6 }}
+            className="glass-card w-[220px] p-5 text-center rotate-[8deg] transition-transform duration-300 hover:rotate-0 hover:scale-105"
+          >
+            <div className="mx-auto mb-[15px] flex h-20 w-20 items-center justify-center rounded-[20px] bg-primary text-[2.5rem]">
+              <span role="img" aria-label="Web development">💻</span>
+            </div>
+            <h3 className="font-display text-[1.1rem] font-bold mb-[5px] text-foreground">Web Dev</h3>
+            <p className="text-[0.8rem] text-foreground/80">Performance Optimised</p>
+          </motion.div>
+        </motion.div>
+
+        {/* Doodle arrows */}
+        <motion.div
+          style={{ x: doodle1X, y: doodle1Y }}
+          className="hidden lg:block absolute top-[15%] right-[18%] z-[4] pointer-events-none"
+        >
+          <DoodleArrowUp className="w-[120px] h-[120px] text-primary" />
+        </motion.div>
+        <motion.div
+          style={{ x: doodle2X, y: doodle2Y }}
+          className="hidden lg:block absolute bottom-[10%] left-[22%] z-[4] pointer-events-none"
+        >
+          <DoodleArrowDown className="w-[100px] h-[100px] text-primary" />
+        </motion.div>
+
+        {/* Spinning badge → Our Work (prototype: 120px disc, 15s spin) */}
+        <Link
+          to="/our-work"
+          aria-label="View our work"
+          className="hidden lg:block absolute bottom-[25%] right-[10%] z-[5] h-[120px] w-[120px] transition-transform duration-300 hover:scale-110"
+        >
+          <CircularBadge className="h-full w-full [animation-duration:15s]" />
+        </Link>
       </div>
     </section>
   );
